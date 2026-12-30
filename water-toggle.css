@@ -1,0 +1,109 @@
+/*
+ * From Uiverse.io by AatreyuShau - https://uiverse.io/AatreyuShau/horrible-starfish-68
+ * MIT License, Copyright (c) AatreyuShau (Rusty)
+ */
+
+.studyhub-water {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 156px;
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at center, #152e3c 0%, #0c1826 75%);
+}
+
+.studyhub-water__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.studyhub-water:has(.studyhub-water__input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.studyhub-water__defs {
+  position: absolute;
+  pointer-events: none;
+}
+
+.studyhub-water__wave {
+  display: block;
+  pointer-events: none;
+  filter: url(#studyhub-water-still);
+  animation: studyhub-water-wave 10s infinite ease-in-out;
+  transition: scale 1s;
+}
+
+.studyhub-water:hover .studyhub-water__wave {
+  filter: url(#studyhub-water-hover);
+  animation: studyhub-water-wave 8s infinite ease-in-out;
+  transition-duration: .5s;
+}
+
+.studyhub-water__input:checked ~ .studyhub-water__wave {
+  animation: studyhub-water-beeg-wave 3.5s infinite ease-in-out;
+  scale: .75;
+}
+
+.studyhub-water__button {
+  display: block;
+  font: bold 1.5rem/1.2 Tahoma, sans-serif;
+  padding: 1em 2em;
+  border-radius: 50em;
+  background: #50626b22;
+  outline: 3px solid #3f545f33;
+  color: #d1d7e48b;
+  text-shadow: 0 0 8px #79a5adda;
+  backdrop-filter: blur(.4rem);
+  box-shadow: inset 2px 3px 4px #d4f7fe25;
+  transition: 1s;
+}
+
+.studyhub-water:hover .studyhub-water__button {
+  text-shadow: 0 0 12px #49e1ffda;
+  background: #13b0ff3d;
+  outline-color: transparent;
+  padding: 2em;
+  box-shadow: inset 0 0 8px #7ae9ff25, 0 0 64px #39d9f96f;
+}
+
+.studyhub-water__input:checked ~ .studyhub-water__wave .studyhub-water__button {
+  text-shadow: 0 0 48px #7ae9ff, 0 0 12px #7ae9ff, 0 0 64px #39d9f9;
+  box-shadow: inset 0 0 12px #7ae9ff46, inset 0 0 8px #7ae9ff25, 0 0 8px #7ae9ff84, 0 0 64px #39d9f96f;
+  padding: 20% 2em;
+}
+
+/* Keep the ripple movement inside the card instead of resizing the dashboard. */
+@keyframes studyhub-water-wave {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes studyhub-water-beeg-wave {
+  0%, 100% { transform: translateY(-7px); }
+  50% { transform: translateY(7px); }
+}
+
+@media (max-width: 1010px) {
+  .studyhub-water-panel { grid-row: 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studyhub-water .studyhub-water__wave,
+  .studyhub-water:hover .studyhub-water__wave,
+  .studyhub-water__input:checked ~ .studyhub-water__wave {
+    animation: none;
+    filter: none;
+  }
+}

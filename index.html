@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="STUDYHUB — your student workspace for courses, assignments, and daily tasks.">
+  <title>STUDYHUB — Student Workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%237c49ec'/%3E%3Cpath d='M9 14l11-5 11 5-11 5zM13 17v8q7 7 14 0v-8M31 14v11' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./water-toggle.css">
+</head>
+<body>
+  <a class="skip" href="#root">Skip to content</a>
+  <dialog id="mobile-nav" class="drawer" aria-label="Mobile navigation"></dialog>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <main id="root" tabindex="-1"></main>
+  </div>
+  <dialog class="modal" id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <template id="hero-art">
+    <svg class="hero-art" viewBox="0 0 474 218" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="book-cover" x1="198" y1="66" x2="340" y2="161" gradientUnits="userSpaceOnUse"><stop stop-color="#a782ff"/><stop offset="1" stop-color="#6631d5"/></linearGradient>
+        <linearGradient id="book-base" x1="172" y1="129" x2="389" y2="171" gradientUnits="userSpaceOnUse"><stop stop-color="#6551bd"/><stop offset="1" stop-color="#38277c"/></linearGradient>
+        <radialGradient id="book-glow"><stop stop-color="#7346d2" stop-opacity=".47"/><stop offset="1" stop-color="#7346d2" stop-opacity="0"/></radialGradient>
+        <pattern id="stars-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ad8cf7" opacity=".29"/></pattern>
+      </defs>
+      <ellipse cx="308" cy="111" rx="168" ry="105" fill="url(#book-glow)"/>
+      <path d="M114 18h340v182H114z" fill="url(#stars-grid)" opacity=".56"/>
+      <g stroke="#a48aee" stroke-opacity=".28" transform="rotate(-20 291 113)"><ellipse cx="291" cy="113" rx="155" ry="59"/><ellipse cx="291" cy="113" rx="177" ry="75" stroke-dasharray="4 7"/></g>
+      <path d="m179 154 99 43 111-53-99-39z" fill="#120d26" opacity=".6"/>
+      <path d="m188 142 104-50 94 40v18l-107 51-91-39z" fill="#322070" stroke="#9a78ee" stroke-opacity=".5"/>
+      <path d="m196 145 83 36 99-47v14l-99 47-83-36z" fill="#c6b2f5"/><path d="m196 151 83 36 99-47m-182 15 83 36 99-47" stroke="#8c75c7" stroke-opacity=".55"/>
+      <path d="m188 142 104-50 94 40-107 51z" fill="url(#book-base)" stroke="#a386ed" stroke-opacity=".62"/>
+      <path d="m204 113 95-45 82 35v19l-98 47-79-35z" fill="#352175" stroke="#aa89ff" stroke-opacity=".62"/>
+      <path d="m211 116 72 32 91-43v15l-91 43-72-32z" fill="#e3d7ff"/><path d="m212 122 71 32 91-43m-162 15 71 32 91-43" stroke="#a98adb" stroke-opacity=".58"/>
+      <path d="m204 113 95-45 82 35-98 47z" fill="#5e42a6" stroke="#ab8cf1" stroke-opacity=".6"/>
+      <path d="m222 91 91-43 62 29v20l-91 43-62-29z" fill="#5633a9" stroke="#b294ff" stroke-opacity=".65"/>
+      <path d="m228 94 56 26 83-39v14l-83 39-56-26z" fill="#e7dbff"/><path d="m228 100 56 26 83-39m-139 17 56 26 83-39" stroke="#a98adb" stroke-opacity=".55"/>
+      <path d="m222 91 91-43 62 29-91 43z" fill="url(#book-cover)" stroke="#c0a1ff"/>
+      <path d="m242 92 72-34 45 20-72 34z" stroke="#e6d8ff" stroke-opacity=".5"/>
+      <path d="m273 88 40-19m-33 23 27-13" stroke="#e6d8ff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+      <path d="m324 114 10-5v24l-5-2-5 7z" fill="#8f69e9"/>
+      <g fill="#b79afa"><circle cx="166" cy="158" r="3"/><circle cx="418" cy="143" r="3"/><circle cx="232" cy="44" r="2.5"/><circle cx="402" cy="80" r="2.5"/><path d="M388 31l2.3 7.7L398 41l-7.7 2.3L388 51l-2.3-7.7L378 41l7.7-2.3zM195 64l1.7 5.3L202 71l-5.3 1.7L195 78l-1.7-5.3L188 71l5.3-1.7zM438 108l1.4 4.6 4.6 1.4-4.6 1.4-1.4 4.6-1.4-4.6-4.6-1.4 4.6-1.4z"/></g>
+    </svg>
+  </template>
+  <!--
+    From Uiverse.io by AatreyuShau - https://uiverse.io/AatreyuShau/horrible-starfish-68
+    MIT License, Copyright (c) AatreyuShau (Rusty)
+  -->
+  <template id="studyhub-water-template">
+    <section class="panel studyhub-water-panel" aria-labelledby="studyhub-water-heading">
+      <h2 id="studyhub-water-heading">Study Break</h2>
+      <p class="panel-sub">Toggle the ripples for a quick reset.</p>
+      <label class="studyhub-water">
+        <input class="studyhub-water__input" type="checkbox" aria-label="Water ripples">
+        <span class="studyhub-water__wave" aria-hidden="true">
+          <span class="studyhub-water__button">water</span>
+        </span>
+        <svg class="studyhub-water__defs" width="0" height="0" aria-hidden="true">
+          <defs>
+            <filter id="studyhub-water-hover" x="-25%" y="-25%" width="150%" height="150%">
+              <feTurbulence result="turbulence" seed="2" numOctaves="2" baseFrequency="0.0075 0.0075" type="turbulence">
+                <animate attributeName="baseFrequency" values="0.0075 0.0075;0.0095 0.0085;0.0075 0.0075" dur="10s" repeatCount="indefinite"/>
+              </feTurbulence>
+              <feDisplacementMap yChannelSelector="G" xChannelSelector="R" scale="17.5" in2="turbulence" in="SourceGraphic"/>
+            </filter>
+            <filter id="studyhub-water-still" x="-25%" y="-25%" width="150%" height="150%">
+              <feTurbulence result="turbulence" seed="2" numOctaves="2" baseFrequency="0.0075 0.0075" type="turbulence">
+                <animate attributeName="baseFrequency" values="0.0075 0.0075;0.0095 0.0085;0.0075 0.0075" dur="10s" repeatCount="indefinite"/>
+              </feTurbulence>
+              <feDisplacementMap yChannelSelector="G" xChannelSelector="R" scale="12.5" in2="turbulence" in="SourceGraphic"/>
+            </filter>
+          </defs>
+        </svg>
+      </label>
+    </section>
+  </template>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
